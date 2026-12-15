@@ -1,9 +1,11 @@
 import { loadSculta } from "./vendor/sculta/lib/edge.mjs";
+import FIGHTER_SCRIPT from "./presets/fighter.js";
 
 const WASM_URL = new URL("./vendor/sculta/wasm/sculta.wasm", import.meta.url);
 
 const PRESETS = {
-  fighter: `# 第五代风格双发战斗机：参数化多零件模型
+  fighter: FIGHTER_SCRIPT,
+  _legacyFighterDraft: `# 第五代风格双发战斗机：参数化多零件模型
 airframe = (0.43, 0.49, 0.54)
 airframe_dark = (0.20, 0.24, 0.28)
 steel = (0.52, 0.56, 0.60)
@@ -177,6 +179,7 @@ const elements = {
     vertices: document.querySelector("#statVertices"),
     faces: document.querySelector("#statFaces"),
     watertight: document.querySelector("#statWatertight"),
+    assembly: document.querySelector("#statAssembly"),
     nonManifold: document.querySelector("#statNonManifold"),
     elapsed: document.querySelector("#statElapsed"),
   },
@@ -209,7 +212,7 @@ function setBusy(value) {
   });
 }
 
-function updateStats(obs) {
+function updateStats(obs, lint) {
   const parts = Object.values(obs.parts ?? {});
   const totalVertices = parts.reduce((sum, part) => sum + (part.verts ?? 0), 0);
   const totalFaces = parts.reduce((sum, part) => sum + (part.faces ?? 0), 0);
@@ -224,6 +227,10 @@ function updateStats(obs) {
   elements.stats.faces.textContent = integer.format(totalFaces);
   elements.stats.watertight.textContent = watertight ? "通过" : "未通过";
   elements.stats.watertight.className = watertight ? "good" : "";
+  const assemblyClean = lint?.clean === true;
+  const findingCount = lint?.findings?.length ?? 0;
+  elements.stats.assembly.textContent = assemblyClean ? "无穿模" : `${findingCount} 项`;
+  elements.stats.assembly.className = assemblyClean ? "good" : "";
   elements.stats.nonManifold.textContent = integer.format(nonManifold);
   elements.stats.nonManifold.className = nonManifold === 0 ? "good" : "";
   elements.stats.elapsed.textContent = `${Number(obs.elapsed_ms ?? 0).toFixed(1)} ms`;
@@ -281,6 +288,7 @@ async function runCurrentScript() {
     nextSession = engine.createSession();
     const obs = nextSession.eval(elements.editor.value, { strict: true });
     if (!obs.ok) throw new Error(obs.text || "Sculta 脚本未通过。");
+    const lint = nextSession.lint();
 
     if (session) session.free();
     session = nextSession;
@@ -288,13 +296,16 @@ async function runCurrentScript() {
     currentObs = obs;
     currentPartCount = Object.keys(obs.parts ?? {}).length;
 
-    updateStats(obs);
+    updateStats(obs, lint);
     renderCurrentPreview();
 
     const warnings = obs.warnings?.length
       ? `\n\n警告：\n${obs.warnings.map((warning) => `- ${warning}`).join("\n")}`
       : "";
-    elements.diagnostics.textContent = `${obs.text}${warnings}`;
+    const lintSummary = lint.clean
+      ? "装配检查：PASS — 无穿模、无悬浮壳体"
+      : `装配检查：${lint.findings.length} 项警告\n${lint.text}`;
+    elements.diagnostics.textContent = `${obs.text}\n\n${lintSummary}${warnings}`;
     setRunState("运行成功", "success");
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
