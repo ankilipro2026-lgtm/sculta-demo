@@ -6,11 +6,11 @@ const exposureValue = document.querySelector("#exposureValue");
 const cameraButtons = [...document.querySelectorAll("[data-camera]")];
 
 const CAMERAS = {
-  hero: { orbit: "34deg 72deg 108%", fov: "32deg", target: "0m 0m 0m" },
-  top: { orbit: "0deg 8deg 124%", fov: "30deg", target: "0m 0m 0m" },
-  side: { orbit: "90deg 74deg 110%", fov: "31deg", target: "0m 0m 0m" },
-  rear: { orbit: "148deg 68deg 112%", fov: "31deg", target: "0m 0m 0m" },
-  front: { orbit: "0deg 76deg 108%", fov: "31deg", target: "0m 0m 0m" },
+  hero: { orbit: "62deg 68deg 112%", fov: "31deg", target: "0m 0m 0m" },
+  top: { orbit: "0deg 12deg 135%", fov: "30deg", target: "0m 0m 0m" },
+  side: { orbit: "90deg 72deg 120%", fov: "31deg", target: "0m 0m 0m" },
+  rear: { orbit: "0deg 72deg 115%", fov: "31deg", target: "0m 0m 0m" },
+  front: { orbit: "180deg 76deg 112%", fov: "31deg", target: "0m 0m 0m" },
 };
 
 function setActiveCamera(name) {

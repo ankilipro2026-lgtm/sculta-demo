@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="可旋转、缩放和下载的 F-15 Eagle 交互式 3D 模型，经 Blender 4.5 进行边缘、材质与法线处理。"
+      content="可旋转、缩放和下载的高细节 F-16C Fighting Falcon 交互式 3D 模型，包含座舱、飞行员、起落架、法线与 ORM 贴图。"
     />
-    <title>F-15 Eagle · 交互式 3D 战机</title>
+    <title>F-16C Fighting Falcon · 高细节交互式 3D 战机</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./fighter.css" />
     <script type="module" src="./vendor/model-viewer.min.js"></script>
@@ -28,7 +28,7 @@
 
       <nav aria-label="页面导航">
         <a href="./">参数化实验台</a>
-        <a class="current" href="./fighter.html">F-15 3D</a>
+        <a class="current" href="./fighter.html">F-16 高细节 3D</a>
         <a
           href="https://github.com/ankilipro2026-lgtm/sculta-demo"
           target="_blank"
@@ -40,25 +40,25 @@
     </header>
 
     <main class="jet-main">
-      <section class="viewer-shell" aria-label="F-15 Eagle 交互式三维模型">
+      <section class="viewer-shell" aria-label="F-16C Fighting Falcon 高细节交互式三维模型">
         <div class="viewer-grid" aria-hidden="true"></div>
         <div class="viewer-glow" aria-hidden="true"></div>
 
         <model-viewer
           id="eagleViewer"
-          src="./models/f15-eagle.glb"
-          alt="经 Blender 处理的 F-15 Eagle 双发战斗机三维模型"
+          src="./models/f16-highdetail.glb"
+          alt="包含座舱、飞行员、起落架与 PBR 贴图的 F-16C 高细节三维模型"
           camera-controls
           auto-rotate
-          auto-rotate-delay="1800"
-          rotation-per-second="16deg"
-          camera-orbit="34deg 72deg 108%"
+          auto-rotate-delay="5000"
+          rotation-per-second="10deg"
+          camera-orbit="62deg 68deg 112%"
           camera-target="0m 0m 0m"
           field-of-view="32deg"
           min-camera-orbit="auto 8deg 68%"
           max-camera-orbit="auto 88deg 145%"
           environment-image="neutral"
-          exposure="1.25"
+          exposure="1.0"
           shadow-intensity="1.25"
           shadow-softness="0.72"
           tone-mapping="aces"
@@ -69,41 +69,41 @@
 
         <div class="viewer-loader" id="viewerLoader" role="status">
           <span class="loader-ring" aria-hidden="true"></span>
-          <strong>正在装载 F-15 网格</strong>
-          <small>GLB · 6,144 triangles</small>
+          <strong>正在装载 F-16 高细节网格</strong>
+          <small>GLB · 301,011 triangles</small>
         </div>
 
         <aside class="model-card">
-          <div class="model-eyebrow">INTERACTIVE FIGHTER · BLENDER PIPELINE</div>
-          <h1>F-15 <span>EAGLE</span></h1>
+          <div class="model-eyebrow">HIGH-DETAIL FIGHTER · HARFANG → BLENDER → GLTF</div>
+          <h1>F-16C <span>FIGHTING FALCON</span></h1>
           <p>
-            双发、双垂尾重型制空战斗机。此版本由 Blender 4.5 完成边缘倒角、
-            加权法线与金属材质处理，导出为约 173 KB 的网页 GLB。
+            保留真实舱内座椅、飞行员、起落架、液压机构、舵面与蒙皮细节。
+            由 HGFF 几何在 Blender 中重建，包含法线、ORM 与驾驶舱 PBR 贴图。
           </p>
 
           <dl class="model-specs">
             <div>
               <dt>三角面</dt>
-              <dd>6,144</dd>
+              <dd>301,011</dd>
             </div>
             <div>
               <dt>顶点</dt>
-              <dd>3,099</dd>
+              <dd>197,293</dd>
             </div>
             <div>
               <dt>材质</dt>
-              <dd>4</dd>
+              <dd>11</dd>
             </div>
             <div>
               <dt>GLB</dt>
-              <dd>173 KB</dd>
+              <dd>10.5 MB</dd>
             </div>
           </dl>
 
           <div class="model-tags">
             <span>Blender 4.5</span>
-            <span>PBR materials</span>
-            <span>CC0 source</span>
+            <span>4 textures</span>
+            <span>GPLv3 source</span>
           </div>
         </aside>
 
@@ -133,14 +133,14 @@
               id="exposureSlider"
               type="range"
               min="0.75"
-              max="2"
+              max="1.75"
               step="0.05"
-              value="1.25"
+              value="1.0"
             />
-            <output id="exposureValue">1.25</output>
+            <output id="exposureValue">1.00</output>
           </label>
 
-          <a class="tool-button download-link" href="./models/f15-eagle.glb" download>
+          <a class="tool-button download-link" href="./models/f16-highdetail.glb" download>
             <span aria-hidden="true">↓</span>
             下载 GLB
           </a>
@@ -156,13 +156,13 @@
       <p>
         基础模型：
         <a
-          href="https://opengameart.org/content/fighter-jets-0"
+          href="https://github.com/huseyintutan/Multi-UAV-Cooperative-Target-Tracking"
           target="_blank"
           rel="noreferrer"
         >
-          “fighter jets” by Captain_Ahab_62
+          F-16 assets · Multi-UAV Cooperative Target Tracking
         </a>
-        · CC0
+        · GPLv3
       </p>
       <p>
         Blender 几何处理与网页查看器：

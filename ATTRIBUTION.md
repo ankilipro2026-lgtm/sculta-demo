@@ -1,17 +1,23 @@
 # Third-party assets
 
-## F-15 Eagle base model
+## F-16C Fighting Falcon high-detail model
 
-- Title: **fighter jets**
-- Author: **Captain_Ahab_62**
-- Source: <https://opengameart.org/content/fighter-jets-0>
-- License: CC0
+- Project: **Multi-UAV Cooperative Target Tracking**
+- Author: **huseyintutan**
+- Source: <https://github.com/huseyintutan/Multi-UAV-Cooperative-Target-Tracking>
+- License: GPLv3 (`vendor/F16_SOURCE_LICENSE.txt`)
+- Upstream simulator framework: `harfang3d/dogfight-sandbox-hg2`
 - Changes made for this project:
-  - Isolated the `f15_eagle` mesh from the source collection
-  - Normalized and centered the model for web presentation
-  - Applied bevel and weighted-normal modifiers in Blender 4.5
-  - Converted the source materials to glTF metallic/roughness materials
-  - Exported the optimized 6,144-triangle GLB used by `fighter.html`
+  - Parsed the HGFF geometry and Harfang scene graph
+  - Rebuilt the F-16 scene in Blender 4.5
+  - Excluded dummy markers, collision volumes, and hidden oversized interior parts
+  - Converted Harfang PBR materials to glTF metallic/roughness materials
+  - Repacked and slightly darkened the 2K aircraft albedo for display
+  - Exported the 301,011-triangle GLB used by `fighter.html`
+
+An earlier, lower-detail F-15 experiment was based on OpenGameArt's
+“fighter jets” collection by Captain_Ahab_62 under CC0. It remains in the
+repository history for comparison and is no longer used by the viewer.
 
 ## Interactive viewer
 

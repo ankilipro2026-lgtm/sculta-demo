@@ -15,7 +15,7 @@ WASM 引擎，在浏览器中完成：
 
 <https://ankilipro2026-lgtm.github.io/sculta-demo/>
 
-交互式 F-15 Eagle 查看器：
+高细节 F-16C Fighting Falcon 交互式查看器：
 <https://ankilipro2026-lgtm.github.io/sculta-demo/fighter.html>
 
 ## 本地运行
@@ -37,5 +37,5 @@ python -m http.server 8000
 - Sculta 3D `0.4.7` 的 `lib/edge.mjs` 与 `wasm/sculta.wasm`
 - 上游项目：<https://github.com/wrong-nebula/sculta>
 - 许可证：GPL-3.0-or-later（见 `LICENSE`）
-- F-15 基础模型：OpenGameArt 的 “fighter jets”，作者 Captain_Ahab_62，CC0
+- F-16 高细节基础模型：`huseyintutan/Multi-UAV-Cooperative-Target-Tracking`，GPLv3
 - 交互式查看器：Google `@google/model-viewer` 4.4.0，Apache-2.0
