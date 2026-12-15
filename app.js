@@ -3,6 +3,100 @@ import { loadSculta } from "./vendor/sculta/lib/edge.mjs";
 const WASM_URL = new URL("./vendor/sculta/wasm/sculta.wasm", import.meta.url);
 
 const PRESETS = {
+  fighter: `# 第五代风格双发战斗机：参数化多零件模型
+airframe = (0.43, 0.49, 0.54)
+airframe_dark = (0.20, 0.24, 0.28)
+steel = (0.52, 0.56, 0.60)
+glass = (0.06, 0.18, 0.30)
+gold = (0.92, 0.67, 0.18)
+
+# 流线型机身与深色雷达罩
+fuselage = revolve([
+    (0.00, -3.35), (0.32, -3.28), (0.48, -2.75), (0.61, -1.75),
+    (0.66, -0.45), (0.62, 0.55), (0.49, 1.55), (0.32, 2.35), (0.00, 2.62)
+  ], segs=16)
+  | scale(0.72, 1.04, 1.0)
+  | rot(0, 90, 0)
+  | mat("airframe", color=airframe, metallic=0.58, roughness=0.34)
+
+radome = cone(0.36, 0.012, 1.05, segs=16)
+  | rot(0, 90, 0)
+  | move(3.02, 0, 0)
+  | mat("radome", color=(0.15, 0.18, 0.21), roughness=0.28)
+
+# 座舱与深色座舱框
+canopy_base = sphere(0.50, segs=16, rings=10)
+  | scale(1.62, 0.62, 0.49)
+  | move(1.43, 0, 0.43)
+  | mat("canopy_frame", color=(0.09, 0.12, 0.15), metallic=0.52, roughness=0.25)
+
+canopy = sphere(0.46, segs=18, rings=10)
+  | scale(1.55, 0.60, 0.53)
+  | move(1.48, 0, 0.49)
+  | mat("canopy_glass", color=glass, metallic=0.48, roughness=0.10, alpha=0.80, transmission=0.28)
+
+# 主翼：梯形后掠翼，薄翼面与圆角
+wing_r = extrude2d([
+    (1.72, 0.34), (-1.40, 2.61), (-2.02, 2.46), (-1.12, 0.34)
+  ], -0.060, 0.060)
+  | bevel(horizontal, 0.040, segs=1)
+  | mat("wing_r", color=(0.35, 0.41, 0.47), metallic=0.52, roughness=0.38)
+wing_l = wing_r | mirror(y) | mat("wing_l", color=(0.35, 0.41, 0.47), metallic=0.52, roughness=0.38)
+
+# 前缘鸭翼
+canard_r = extrude2d([
+    (2.00, 0.31), (0.94, 1.13), (0.63, 1.08), (1.15, 0.31)
+  ], -0.045, 0.045)
+  | bevel(horizontal, 0.032, segs=1)
+  | move(0, 0, 0.04)
+  | mat("canard_r", color=airframe_dark, metallic=0.58, roughness=0.34)
+canard_l = canard_r | mirror(y) | mat("canard_l", color=airframe_dark, metallic=0.58, roughness=0.34)
+
+# 后掠水平尾翼
+tail_r = extrude2d([
+    (-1.62, 0.34), (-2.72, 1.25), (-3.21, 1.20), (-2.52, 0.34)
+  ], -0.050, 0.050)
+  | bevel(horizontal, 0.034, segs=1)
+  | move(0, 0, 0.02)
+  | mat("tailplane_r", color=airframe_dark, metallic=0.56, roughness=0.36)
+tail_l = tail_r | mirror(y) | mat("tailplane_l", color=airframe_dark, metallic=0.56, roughness=0.36)
+
+# 外倾双垂尾
+fin_r = extrude2d([
+    (-1.18, 0.0), (-2.60, 1.13), (-2.94, 1.04), (-2.63, 0.0)
+  ], -0.055, 0.055)
+  | bevel(horizontal, 0.034, segs=1)
+  | rot(90, 0, 0)
+  | rot(-18, 0, 0)
+  | move(0, 0.39, 0.27)
+  | mat("fin_r", color=(0.30, 0.36, 0.42), metallic=0.48, roughness=0.38)
+fin_l = fin_r | mirror(y) | mat("fin_l", color=(0.30, 0.36, 0.42), metallic=0.48, roughness=0.38)
+
+# 两侧进气道
+intake_r = box(1.35, 0.43, 0.44)
+  | bevel(vertical, 0.10, segs=2)
+  | move(0.88, 0.61, -0.19)
+  | mat("intake_r", color=(0.12, 0.15, 0.18), metallic=0.45, roughness=0.32)
+intake_l = intake_r | mirror(y) | mat("intake_l", color=(0.12, 0.15, 0.18), metallic=0.45, roughness=0.32)
+
+# 双发喷口
+nozzle_r = pipe(0.255, 0.185, 0.78, segs=14)
+  | rot(0, 90, 0)
+  | move(-3.22, 0.32, -0.05)
+  | mat("nozzle_r", color=steel, metallic=0.88, roughness=0.24)
+nozzle_l = nozzle_r | mirror(y) | mat("nozzle_l", color=steel, metallic=0.88, roughness=0.24)
+
+# 翼尖挂载：弹体与金色导引头
+missile_r = cyl(0.060, 1.10, segs=10, axis=x)
+  | move(-1.72, 2.55, -0.035)
+  | mat("missile_r", color=(0.86, 0.88, 0.84), roughness=0.38)
+missile_l = missile_r | mirror(y) | mat("missile_l", color=(0.86, 0.88, 0.84), roughness=0.38)
+tip_r = cone(0.060, 0.0, 0.25, segs=10)
+  | rot(0, 90, 0)
+  | move(-1.045, 2.55, -0.035)
+  | mat("tip_r", color=gold, metallic=0.75, roughness=0.25)
+tip_l = tip_r | mirror(y) | mat("tip_l", color=gold, metallic=0.75, roughness=0.25)`,
+
   hinge: `# 双色铰链：两个独立零件、倒角、布尔开孔与 PBR 材质
 base = box(0.24, 0.16, 0.018, z0=0)
   | bevel(vertical, 0.009, segs=3)
@@ -94,7 +188,7 @@ let engine = null;
 let session = null;
 let currentObs = null;
 let currentPartCount = 0;
-let currentPreset = "hinge";
+let currentPreset = "fighter";
 let currentPreviewBytes = null;
 let currentPreviewUrl = null;
 let busy = false;
@@ -286,7 +380,7 @@ function applyPreset(name) {
 }
 
 async function init() {
-  applyPreset("hinge");
+  applyPreset("fighter");
 
   elements.presets.forEach((button) => {
     button.addEventListener("click", async () => {
