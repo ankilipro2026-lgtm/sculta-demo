@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="在浏览器中运行的 Sculta 建模实验台：用 Sculta-Pipe 参数化建模，实时预览并导出 GLB、STL、3MF、STEP、SVG 与 PNG。"
+    />
+    <title>Sculta Lab · 浏览器里的 AI 建模引擎</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Sculta Lab 首页">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>
+          <strong>SCULTA</strong>
+          <small>BROWSER LAB</small>
+        </span>
+      </a>
+
+      <div class="topbar-meta">
+        <span class="status-dot" id="engineDot" aria-hidden="true"></span>
+        <span id="engineStatus" role="status">正在加载 WASM 引擎…</span>
+      </div>
+
+      <a
+        class="github-link"
+        href="https://github.com/wrong-nebula/sculta"
+        target="_blank"
+        rel="noreferrer"
+      >
+        上游项目 ↗
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">PURE RUST · ZERO GPU · LOCAL WASM</div>
+        <h1>给 AI 的轻量建模引擎，<span>现在就在浏览器里。</span></h1>
+        <p>
+          写几行 Sculta-Pipe，让不到 2 MB 的 WebAssembly 引擎完成布尔建模、水密性检查、
+          四视图渲染与工程格式导出。所有计算都在你的设备上完成。
+        </p>
+        <div class="hero-facts" aria-label="项目特点">
+          <span>1.70 MB WASM</span>
+          <span>零服务器</span>
+          <span>纯浏览器本地计算</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Sculta 在线建模实验台">
+        <article class="panel editor-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="panel-index">01</span>
+              <h2>建模脚本</h2>
+            </div>
+            <button class="ghost-button" id="resetButton" type="button">恢复示例</button>
+          </div>
+
+          <div class="presets" role="group" aria-label="示例模型">
+            <button class="preset active" type="button" data-preset="hinge">双色铰链</button>
+            <button class="preset" type="button" data-preset="gear">黄铜齿轮</button>
+            <button class="preset" type="button" data-preset="flange">参数法兰</button>
+            <button class="preset" type="button" data-preset="enclosure">外壳与支架</button>
+          </div>
+
+          <label class="sr-only" for="codeEditor">Sculta-Pipe 脚本</label>
+          <textarea
+            id="codeEditor"
+            class="code-editor"
+            spellcheck="false"
+            autocomplete="off"
+            autocapitalize="off"
+            aria-describedby="editorHint"
+          ></textarea>
+
+          <div class="editor-footer">
+            <span id="editorHint">快捷键：Ctrl / ⌘ + Enter</span>
+            <button class="primary-button" id="runButton" type="button">
+              <span class="run-icon" aria-hidden="true">▶</span>
+              运行并预览
+            </button>
+          </div>
+        </article>
+
+        <article class="panel output-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="panel-index">02</span>
+              <h2>实时结果</h2>
+            </div>
+            <div class="preview-controls">
+              <label>
+                <span>视角</span>
+                <select id="viewSelect">
+                  <option value="quad">四视图</option>
+                  <option value="iso">等轴测</option>
+                  <option value="front">正视</option>
+                  <option value="right">右视</option>
+                  <option value="top">顶视</option>
+                </select>
+              </label>
+              <label>
+                <span>预览</span>
+                <select id="sizeSelect">
+                  <option value="640">640</option>
+                  <option value="800" selected>800</option>
+                  <option value="1000">1000</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="preview-stage" id="previewStage">
+            <div class="preview-placeholder" id="previewPlaceholder">
+              <span class="cube" aria-hidden="true">◇</span>
+              <strong>等待第一次运行</strong>
+              <small>WASM 引擎将在本地生成模型预览</small>
+            </div>
+            <img id="previewImage" alt="Sculta 生成的模型预览" hidden />
+            <div class="preview-badge" id="previewBadge" hidden>SCULTA RENDER</div>
+          </div>
+
+          <div class="stats-grid" aria-label="模型统计">
+            <div class="stat">
+              <span>零件</span>
+              <strong id="statParts">—</strong>
+            </div>
+            <div class="stat">
+              <span>顶点</span>
+              <strong id="statVertices">—</strong>
+            </div>
+            <div class="stat">
+              <span>面</span>
+              <strong id="statFaces">—</strong>
+            </div>
+            <div class="stat">
+              <span>水密性</span>
+              <strong id="statWatertight">—</strong>
+            </div>
+            <div class="stat">
+              <span>非流形边</span>
+              <strong id="statNonManifold">—</strong>
+            </div>
+            <div class="stat">
+              <span>耗时</span>
+              <strong id="statElapsed">—</strong>
+            </div>
+          </div>
+
+          <div class="diagnostics-wrap">
+            <div class="diagnostics-title">
+              <span>引擎诊断</span>
+              <span class="run-state" id="runState" aria-live="polite">尚未运行</span>
+            </div>
+            <pre id="diagnostics" class="diagnostics">点击“运行并预览”开始。</pre>
+          </div>
+
+          <div class="export-row" aria-label="导出模型">
+            <span>导出</span>
+            <button type="button" class="download-button" data-format="glb">GLB</button>
+            <button type="button" class="download-button" data-format="stl">STL</button>
+            <button type="button" class="download-button" data-format="3mf">3MF</button>
+            <button type="button" class="download-button" data-format="step">STEP</button>
+            <button type="button" class="download-button" data-format="svg">SVG</button>
+            <button type="button" class="download-button" data-format="png">PNG</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        由开源项目
+        <a href="https://github.com/wrong-nebula/sculta" target="_blank" rel="noreferrer">Sculta</a>
+        的 WASM 引擎驱动 · GPL-3.0-or-later
+      </p>
+      <p>本站不向服务器发送建模脚本；运行、预览和导出均在浏览器内完成。</p>
+    </footer>
+
+    <noscript>此演示需要启用 JavaScript 与 WebAssembly。</noscript>
+  </body>
+</html>
