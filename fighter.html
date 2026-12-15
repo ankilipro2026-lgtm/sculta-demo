@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="可旋转、缩放和下载的 F-15 Eagle 交互式 3D 模型，经 Blender 4.5 进行边缘、材质与法线处理。"
+    />
+    <title>F-15 Eagle · 交互式 3D 战机</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./fighter.css" />
+    <script type="module" src="./vendor/model-viewer.min.js"></script>
+    <script type="module" src="./fighter.js"></script>
+  </head>
+  <body>
+    <div class="jet-ambient jet-ambient-one" aria-hidden="true"></div>
+    <div class="jet-ambient jet-ambient-two" aria-hidden="true"></div>
+
+    <header class="jet-nav">
+      <a class="jet-brand" href="./">
+        <span class="jet-brand-mark" aria-hidden="true">S</span>
+        <span>
+          <strong>SCULTA</strong>
+          <small>3D SHOWCASE</small>
+        </span>
+      </a>
+
+      <nav aria-label="页面导航">
+        <a href="./">参数化实验台</a>
+        <a class="current" href="./fighter.html">F-15 3D</a>
+        <a
+          href="https://github.com/ankilipro2026-lgtm/sculta-demo"
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub ↗
+        </a>
+      </nav>
+    </header>
+
+    <main class="jet-main">
+      <section class="viewer-shell" aria-label="F-15 Eagle 交互式三维模型">
+        <div class="viewer-grid" aria-hidden="true"></div>
+        <div class="viewer-glow" aria-hidden="true"></div>
+
+        <model-viewer
+          id="eagleViewer"
+          src="./models/f15-eagle.glb"
+          alt="经 Blender 处理的 F-15 Eagle 双发战斗机三维模型"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="1800"
+          rotation-per-second="16deg"
+          camera-orbit="34deg 72deg 108%"
+          camera-target="0m 0m 0m"
+          field-of-view="32deg"
+          min-camera-orbit="auto 8deg 68%"
+          max-camera-orbit="auto 88deg 145%"
+          environment-image="neutral"
+          exposure="1.25"
+          shadow-intensity="1.25"
+          shadow-softness="0.72"
+          tone-mapping="aces"
+          interpolation-decay="120"
+          interaction-prompt="none"
+          disable-pan
+        ></model-viewer>
+
+        <div class="viewer-loader" id="viewerLoader" role="status">
+          <span class="loader-ring" aria-hidden="true"></span>
+          <strong>正在装载 F-15 网格</strong>
+          <small>GLB · 6,144 triangles</small>
+        </div>
+
+        <aside class="model-card">
+          <div class="model-eyebrow">INTERACTIVE FIGHTER · BLENDER PIPELINE</div>
+          <h1>F-15 <span>EAGLE</span></h1>
+          <p>
+            双发、双垂尾重型制空战斗机。此版本由 Blender 4.5 完成边缘倒角、
+            加权法线与金属材质处理，导出为约 173 KB 的网页 GLB。
+          </p>
+
+          <dl class="model-specs">
+            <div>
+              <dt>三角面</dt>
+              <dd>6,144</dd>
+            </div>
+            <div>
+              <dt>顶点</dt>
+              <dd>3,099</dd>
+            </div>
+            <div>
+              <dt>材质</dt>
+              <dd>4</dd>
+            </div>
+            <div>
+              <dt>GLB</dt>
+              <dd>173 KB</dd>
+            </div>
+          </dl>
+
+          <div class="model-tags">
+            <span>Blender 4.5</span>
+            <span>PBR materials</span>
+            <span>CC0 source</span>
+          </div>
+        </aside>
+
+        <div class="camera-panel" aria-label="预设视角">
+          <span>视角</span>
+          <button type="button" class="active" data-camera="hero">主视角</button>
+          <button type="button" data-camera="top">俯视</button>
+          <button type="button" data-camera="side">侧视</button>
+          <button type="button" data-camera="rear">尾视角</button>
+          <button type="button" data-camera="front">正视</button>
+        </div>
+
+        <div class="viewer-toolbar">
+          <button
+            type="button"
+            id="rotateButton"
+            class="tool-button active"
+            aria-pressed="true"
+          >
+            <span aria-hidden="true">↻</span>
+            自动旋转
+          </button>
+
+          <label class="exposure-control">
+            <span>曝光</span>
+            <input
+              id="exposureSlider"
+              type="range"
+              min="0.75"
+              max="2"
+              step="0.05"
+              value="1.25"
+            />
+            <output id="exposureValue">1.25</output>
+          </label>
+
+          <a class="tool-button download-link" href="./models/f15-eagle.glb" download>
+            <span aria-hidden="true">↓</span>
+            下载 GLB
+          </a>
+        </div>
+
+        <div class="viewer-hint">
+          拖动旋转 · 滚轮缩放 · 双指缩放
+        </div>
+      </section>
+    </main>
+
+    <footer class="jet-footer">
+      <p>
+        基础模型：
+        <a
+          href="https://opengameart.org/content/fighter-jets-0"
+          target="_blank"
+          rel="noreferrer"
+        >
+          “fighter jets” by Captain_Ahab_62
+        </a>
+        · CC0
+      </p>
+      <p>
+        Blender 几何处理与网页查看器：
+        <a href="./">Sculta Browser Lab</a>
+      </p>
+    </footer>
+  </body>
+</html>

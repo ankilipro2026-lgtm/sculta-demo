@@ -248,6 +248,22 @@ main {
   font-size: 0.78rem;
 }
 
+.fighter-jump {
+  padding: 0.45rem 0.76rem;
+  border: 1px solid rgba(111, 240, 171, 0.42);
+  border-radius: 999px;
+  color: #07100f;
+  background: linear-gradient(135deg, var(--accent), #b9ff91);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.fighter-jump:hover {
+  color: #07100f;
+  filter: brightness(1.06);
+  text-decoration: none;
+}
+
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
